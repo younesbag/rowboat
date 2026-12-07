@@ -354,9 +354,34 @@ cd packages/server && pnpm dev
 ### استخدم نموذجك الخاص
 
 يعمل Rowboat مع إعداد النماذج الذي تفضّله:
-- **نماذج محلية** عبر Ollama أو LM Studio
+- **نماذج محلية** عبر Ollama أو LM Studio أو [Rapid-MLX](#example-rapid-mlx-on-apple-silicon)
 - **نماذج مستضافة** (أحضر مفتاح API/المزوّد الخاص بك)
 - بدّل النماذج في أي وقت — تبقى بياناتك في مخزن Markdown المحلي الخاص بك
+
+<a id="example-rapid-mlx-on-apple-silicon"></a>
+#### مثال: Rapid-MLX على Apple Silicon
+
+[Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) خادم استدلال محلي بترخيص Apache-2.0 لنظام macOS على Apple Silicon (سلسلة M). اربطه عبر مزوّد **OpenAI-Compatible** في Rowboat.
+
+ثبّت Rapid-MLX وشغّل نموذج دردشة يدعم الأدوات في الطرفية:
+
+</div>
+
+```bash
+pip install rapid-mlx
+rapid-mlx serve qwen3.5-4b-4bit
+```
+
+<div dir="rtl">
+
+يُنزَّل النموذج عند أول تشغيل. أبقِ الخادم قيد التشغيل أثناء استخدام Rowboat.
+
+1. افتح **Settings → Models → Add provider → OpenAI-Compatible**.
+2. اضبط عنوان نقطة النهاية على `http://127.0.0.1:8000/v1` واترك مفتاح API فارغًا؛ فـ Rapid-MLX لا يتطلب مفتاحًا.
+3. أدخل `mlx-community/Qwen3.5-4B-MLX-4bit` في **Model id (optional)** ثم اتصل. كما يكتشف Rowboat معرّفات النماذج المتاحة من `http://127.0.0.1:8000/v1/models`.
+4. اختر ذلك النموذج في مربع الدردشة وأرسل رسالة، مثلًا: "What is 12 × 7?"
+
+يفترض عنوان loopback أن تطبيق سطح المكتب أو الخادم بلا واجهة (headless) في Rowboat يعمل على جهاز Mac نفسه الذي يعمل عليه Rapid-MLX. تذهب طلبات الدردشة إلى نقطة النهاية المحلية هذه؛ وقد تتصل أي أدوات تفعّلها بالخدمات المضبوطة لها. ولقطع الاتصال، استخدم **Manage** على مزوّد OpenAI-Compatible في **Settings → Models**.
 
 ### وسّع Rowboat بالأدوات (MCP)
 
